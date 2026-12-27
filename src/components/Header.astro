@@ -1,12 +1,15 @@
 ---
 import { TOOLS } from '../data/tools';
+import Logo from './Logo.astro';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/">
-      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-mark">
+        <Logo size={32} />
+      </span>
       PromptKit
     </a>
     <nav class="nav" aria-label="Tools">

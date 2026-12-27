@@ -29,8 +29,9 @@ export function downloadText(filename: string, text: string, type = 'text/plain'
 }
 
 export function flash(button: HTMLButtonElement, label = 'Copied!'): void {
-  const original = button.textContent ?? '';
-  button.textContent = label;
+  const original = button.dataset.label || button.textContent || '';
+  button.dataset.label = original;
+  button.innerHTML = `<span class="copy-check" aria-hidden="true">✓</span> ${label}`;
   button.classList.add('is-copied');
   window.setTimeout(() => {
     button.textContent = original;

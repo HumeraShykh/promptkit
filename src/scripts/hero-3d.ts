@@ -126,23 +126,32 @@ export function mountHero(canvas: HTMLCanvasElement): () => void {
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, width, height);
 
-    const ax = 0.42 + pointerY * 0.38 + Math.sin(time / 2200) * 0.1;
-    const ay = time / 2600 + pointerX * 0.48;
+    const ax = 0.48 + pointerY * 0.52 + Math.sin(time / 1600) * 0.16;
+    const ay = time / 1700 + pointerX * 0.62;
     const projected = all.map((node) => project(node, ax, ay, width, height, time));
 
-    ctx.lineWidth = 1.35;
-    ctx.shadowBlur = 10;
-    ctx.shadowColor = `rgba(${palette.line.join(',')}, 0.35)`;
-    for (const [i, j] of edges) {
+    ctx.lineWidth = 1.7;
+    ctx.shadowBlur = 16;
+    ctx.shadowColor = `rgba(${palette.line.join(',')}, 0.55)`;
+    edges.forEach(([i, j], edgeIndex) => {
       const a = projected[i];
       const b = projected[j];
-      const alpha = 0.22 + ((a.z + b.z) / 2 + 1.8) * 0.2;
-      ctx.strokeStyle = `rgba(${palette.line.join(',')}, ${Math.max(0.16, Math.min(0.78, alpha))})`;
+      const alpha = 0.28 + ((a.z + b.z) / 2 + 1.8) * 0.22;
+      ctx.strokeStyle = `rgba(${palette.line.join(',')}, ${Math.max(0.22, Math.min(0.92, alpha))})`;
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
       ctx.stroke();
-    }
+
+      const travel = ((time / 900) + edgeIndex * 0.17) % 1;
+      const sparkX = a.x + (b.x - a.x) * travel;
+      const sparkY = a.y + (b.y - a.y) * travel;
+      ctx.beginPath();
+      ctx.fillStyle = palette.near;
+      ctx.shadowBlur = 18;
+      ctx.arc(sparkX, sparkY, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    });
     ctx.shadowBlur = 0;
 
     particles.forEach((particle) => {
@@ -162,11 +171,14 @@ export function mountHero(canvas: HTMLCanvasElement): () => void {
       .slice()
       .sort((a, b) => a.z - b.z)
       .forEach((point) => {
-        const radius = 3.4 + (point.z + 1.8) * 1.25;
+        const radius = 5.2 + (point.z + 1.8) * 1.7;
         ctx.beginPath();
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = point.z > 0 ? palette.near : palette.far;
         ctx.fillStyle = point.z > 0 ? palette.near : palette.far;
         ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
         ctx.fill();
+        ctx.shadowBlur = 0;
       });
 
     frame = window.requestAnimationFrame(draw);

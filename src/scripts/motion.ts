@@ -48,6 +48,46 @@ function formatCount(value: number, suffix: string): string {
   return `${Math.round(value)}${suffix}`;
 }
 
+export function pulseMetric(el: Element | null): void {
+  if (!el || reducedMotion()) return;
+  el.classList.remove('metric-pulse');
+  void (el as HTMLElement).offsetWidth;
+  el.classList.add('metric-pulse');
+}
+
+export function mountMetricPulses(): void {
+  const selectors = ['#stat-tokens', '#stat-words', '#stat-chars', '#chunk-count', '#json-status', '#jsonl-count', '#token-delta', '#tokens-a', '#tokens-b'];
+  selectors.forEach((selector) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    const observer = new MutationObserver(() => pulseMetric(el));
+    observer.observe(el, { childList: true, characterData: true, subtree: true });
+  });
+}
+
+const STATUS_LINES = [
+  'Local in this browser',
+  'No upload, no account',
+  'Six tools, one studio',
+];
+
+export function mountStatusBadge(): void {
+  const badge = document.querySelector<HTMLElement>('#live-status');
+  if (!badge) return;
+  if (reducedMotion()) return;
+  let index = 0;
+  const tick = () => {
+    if (!document.body.contains(badge)) return;
+    index = (index + 1) % STATUS_LINES.length;
+    badge.classList.remove('status-swap');
+    void badge.offsetWidth;
+    badge.textContent = STATUS_LINES[index];
+    badge.classList.add('status-swap');
+    window.setTimeout(tick, 2600);
+  };
+  window.setTimeout(tick, 2600);
+}
+
 export function mountCounters(root: ParentNode = document): void {
   const counters = [...root.querySelectorAll<HTMLElement>('[data-count]')];
   if (!counters.length) return;

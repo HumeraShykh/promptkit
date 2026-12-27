@@ -22,10 +22,16 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <div class="wrap">
+    <div class="hero-orbs" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+    </div>
     <section class="hero">
       <div>
+        <p class="live-badge reveal"><span class="live-dot"></span> <span id="live-status">Local in this browser</span></p>
         <p class="kicker reveal">Six local tools for LLM work</p>
-        <h1 class="reveal">A quiet studio for prompt craft.</h1>
+        <h1 class="reveal">A quiet studio for <span class="shimmer">prompt craft</span>.</h1>
         <p class="lede reveal">
           Count tokens, chunk documents, repair JSON, convert fine-tuning data, generate MCP configs, and diff prompts.
           Every result stays on this device.
