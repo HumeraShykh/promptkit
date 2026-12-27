@@ -1,0 +1,36 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+<ToolLayout
+  title="JSON & Structured-Output Validator"
+  description="Validate JSON with line and column errors, auto-fix common LLM JSON issues, pretty-print, minify, copy, and download — all locally."
+  path="/tools/json-validator"
+  slug="json-validator"
+  heading="JSON & Structured-Output Validator"
+  lede="Validate JSON with exact line and column highlighting. Auto-fix markdown fences, trailing commas, and single quotes, then pretty-print, minify, copy, or download."
+>
+  <div class="grid-2">
+    <section class="panel stack">
+      <label class="field">JSON or LLM structured output
+        <textarea id="json-input" placeholder='{"ok": true} or paste a fenced ```json block'></textarea>
+      </label>
+      <div class="row">
+        <button class="btn" id="auto-fix" type="button">Auto-Fix Common LLM JSON Issues</button>
+        <button class="btn secondary" id="pretty-print" type="button">Pretty-Print</button>
+        <button class="btn secondary" id="minify-json" type="button">Minify</button>
+        <button class="btn secondary" id="copy-json" type="button">Copy</button>
+        <button class="btn secondary" id="download-json" type="button">Download</button>
+      </div>
+      <p id="json-status" class="muted">Paste JSON or LLM structured output to validate.</p>
+      <div class="error-box" id="json-error" hidden></div>
+    </section>
+    <section class="panel stack">
+      <h2>Preview</h2>
+      <pre class="code" id="json-preview"></pre>
+    </section>
+  </div>
+</ToolLayout>
+<script>
+  import { initJsonValidator } from '../../scripts/json-validator';
+  initJsonValidator();
+</script>

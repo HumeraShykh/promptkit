@@ -1,0 +1,59 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+<ToolLayout
+  title="RAG Document Chunker"
+  description="Chunk .txt and .md documents in the browser with size, overlap, and paragraph, sentence, or markdown heading separators. Export JSON or Markdown."
+  path="/tools/rag-chunker"
+  slug="rag-chunker"
+  heading="RAG Document Chunker"
+  lede="Paste or drop a .txt or .md file, choose chunk size and overlap, inspect color-coded chunks with token counts, then export JSON or Markdown."
+>
+  <div class="grid-2">
+    <section class="panel stack">
+      <div class="dropzone" id="dropzone">Drop a .txt or .md file here, or choose one below. Files stay on this device.</div>
+      <label class="field">Upload document
+        <input id="doc-file" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" />
+      </label>
+      <label class="field">Document
+        <textarea id="doc-input" placeholder="Paste documentation, notes, or markdown…"></textarea>
+      </label>
+      <div class="grid-3">
+        <label class="field">Chunk size
+          <input id="chunk-size" type="number" min="1" value="500" />
+        </label>
+        <label class="field">Overlap
+          <input id="chunk-overlap" type="number" min="0" value="50" />
+        </label>
+        <label class="field">Size unit
+          <select id="chunk-unit">
+            <option value="chars">Characters</option>
+            <option value="tokens">Estimated tokens</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">Separator mode
+        <select id="chunk-mode">
+          <option value="paragraph">Paragraph</option>
+          <option value="sentence">Sentence</option>
+          <option value="heading">Markdown headings</option>
+        </select>
+      </label>
+    </section>
+    <section class="panel stack">
+      <div class="row" style="justify-content:space-between;">
+        <h2>Live chunks · <span id="chunk-count">0</span></h2>
+        <div class="row">
+          <button class="btn secondary" id="copy-json" type="button">Copy JSON</button>
+          <button class="btn secondary" id="export-json" type="button">Export JSON</button>
+          <button class="btn" id="export-md" type="button">Export Markdown</button>
+        </div>
+      </div>
+      <div class="chunks" id="chunk-list"></div>
+    </section>
+  </div>
+</ToolLayout>
+<script>
+  import { initRagChunker } from '../../scripts/rag-chunker';
+  initRagChunker();
+</script>

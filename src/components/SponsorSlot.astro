@@ -1,0 +1,10 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = 'Sponsor' } = Astro.props;
+---
+<!-- Ad slot ready for Google AdSense or Carbon Ads. Keep this labeled and non-intrusive. -->
+<aside class="sponsor-slot" aria-label={`${label} placement`}>
+  {label} · reserved placement
+</aside>

@@ -1,0 +1,39 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ContinueWith from '../components/ContinueWith.astro';
+import SponsorSlot from '../components/SponsorSlot.astro';
+import { SITE } from '../data/tools';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  slug: string;
+  heading: string;
+  lede: string;
+}
+
+const { title, description, path, slug, heading, lede } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: title,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  description,
+  url: new URL(path, SITE.url).href,
+};
+---
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div class="wrap">
+    <section class="tool-hero">
+      <p class="kicker">100% local · in-browser</p>
+      <h1>{heading}</h1>
+      <p class="lede">{lede}</p>
+    </section>
+    <SponsorSlot label="Sponsor" />
+    <slot />
+    <ContinueWith current={slug} />
+  </div>
+</BaseLayout>

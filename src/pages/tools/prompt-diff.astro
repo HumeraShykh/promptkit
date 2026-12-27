@@ -1,0 +1,48 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+<ToolLayout
+  title="Prompt Diff & Compressor"
+  description="Compare two prompts with line and word diff highlights, measure token delta, and compress filler locally with before/after token savings."
+  path="/tools/prompt-diff"
+  slug="prompt-diff"
+  heading="Prompt Diff & Compressor"
+  lede="Compare two prompts side by side with added and removed highlights, track the token delta, and compress Prompt A in one click while keeping the meaning."
+>
+  <div class="stack">
+    <div class="grid-2">
+      <label class="field">Prompt A
+        <textarea id="prompt-a" placeholder="Original prompt…"></textarea>
+      </label>
+      <label class="field">Prompt B
+        <textarea id="prompt-b" placeholder="Revised prompt…"></textarea>
+      </label>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="tokens-a">0</b><span>Prompt A tokens</span></div>
+      <div class="stat"><b id="tokens-b">0</b><span>Prompt B tokens</span></div>
+      <div class="stat"><b id="token-delta">0 tokens</b><span>Token delta (B − A)</span></div>
+      <div class="stat"><b>Local</b><span>Diff stays in-browser</span></div>
+    </div>
+    <div class="diff">
+      <pre id="diff-a"></pre>
+      <pre id="diff-b"></pre>
+    </div>
+    <section class="panel stack">
+      <div class="row" style="justify-content:space-between;">
+        <h2>Compress Prompt</h2>
+        <div class="row">
+          <button class="btn" id="compress-prompt" type="button">Compress Prompt</button>
+          <button class="btn secondary" id="copy-compressed" type="button">Copy compressed</button>
+        </div>
+      </div>
+      <p class="note">Strips redundant whitespace and common filler while keeping the instruction intact. Review the result before you ship it.</p>
+      <p id="compress-savings" class="muted">Compress Prompt A to see before/after token savings.</p>
+      <textarea id="compressed-out" readonly placeholder="Compressed prompt appears here"></textarea>
+    </section>
+  </div>
+</ToolLayout>
+<script>
+  import { initPromptDiff } from '../../scripts/prompt-diff';
+  initPromptDiff();
+</script>

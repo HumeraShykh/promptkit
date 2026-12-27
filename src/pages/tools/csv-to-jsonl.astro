@@ -1,0 +1,50 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+<ToolLayout
+  title="CSV to JSONL Fine-Tuning Converter"
+  description="Convert CSV to OpenAI or Anthropic fine-tuning JSONL in the browser. Map system, user, and assistant columns, preview lines, and download locally."
+  path="/tools/csv-to-jsonl"
+  slug="csv-to-jsonl"
+  heading="CSV to JSONL Fine-Tuning Converter"
+  lede="Paste or upload a CSV, map columns to system, user, and assistant roles, preview live JSONL, and download a .jsonl file for OpenAI or Anthropic fine-tuning."
+>
+  <div class="grid-2">
+    <section class="panel stack">
+      <label class="field">Upload CSV
+        <input id="csv-file" type="file" accept=".csv,text/csv" />
+      </label>
+      <label class="field">CSV
+        <textarea id="csv-input" placeholder="system,user,assistant&#10;You are helpful.,Hello,Hi there"></textarea>
+      </label>
+      <div class="grid-3">
+        <label class="field">system column
+          <select id="map-system"></select>
+        </label>
+        <label class="field">user column
+          <select id="map-user"></select>
+        </label>
+        <label class="field">assistant column
+          <select id="map-assistant"></select>
+        </label>
+      </div>
+      <label class="field">Fine-tuning format
+        <select id="jsonl-format">
+          <option value="openai">OpenAI chat JSONL</option>
+          <option value="anthropic">Anthropic fine-tuning JSONL</option>
+        </select>
+      </label>
+    </section>
+    <section class="panel stack">
+      <div class="row" style="justify-content:space-between;">
+        <h2>Live JSONL · <span id="jsonl-count">0</span> lines</h2>
+        <button class="btn" id="download-jsonl" type="button">Download .jsonl</button>
+      </div>
+      <pre class="code" id="jsonl-preview"></pre>
+    </section>
+  </div>
+</ToolLayout>
+<script>
+  import { initCsvToJsonl } from '../../scripts/csv-to-jsonl';
+  initCsvToJsonl();
+</script>

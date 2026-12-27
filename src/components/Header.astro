@@ -1,0 +1,18 @@
+---
+import { TOOLS } from '../data/tools';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      PromptKit
+    </a>
+    <nav class="nav" aria-label="Tools">
+      {TOOLS.map((tool) => (
+        <a href={tool.href} aria-current={path === tool.href ? 'page' : undefined}>{tool.short}</a>
+      ))}
+    </nav>
+  </div>
+</header>
