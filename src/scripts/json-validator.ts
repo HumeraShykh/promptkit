@@ -30,7 +30,7 @@ export function initJsonValidator(): void {
     if (!source.trim()) {
       status.textContent = 'Paste JSON or LLM structured output to validate.';
       status.className = 'muted';
-      preview.innerHTML = '';
+      preview.innerHTML = '<div class="empty-state"><strong>Preview is empty</strong>Paste JSON or click Load Example to validate and format it here.</div>';
       errorBox.hidden = true;
       return;
     }

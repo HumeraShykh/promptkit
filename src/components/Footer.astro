@@ -1,15 +1,35 @@
 ---
 import Logo from './Logo.astro';
+import { TOOLS } from '../data/tools';
 ---
 <footer class="site-footer">
-  <div class="wrap footer-inner">
-    <a class="brand footer-brand" href="/">
-      <span class="brand-mark">
-        <Logo size={28} />
-      </span>
-      PromptKit
-    </a>
-    <p>Prompts, files, and configs stay on this device.</p>
-    <p>Estimates only. No account required.</p>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <a class="brand" href="/">
+          <span class="brand-mark">
+            <Logo size={28} />
+          </span>
+          PromptKit
+        </a>
+        <p>Fast, browser-private AI engineering tools.</p>
+        <p class="live-badge"><span class="live-dot"></span> 100% Local · Zero Data Uploaded</p>
+      </div>
+      <div class="footer-col">
+        <h2>Tools</h2>
+        <div class="footer-tools">
+          {TOOLS.map((tool) => (
+            <a href={tool.href}>{tool.name}</a>
+          ))}
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2>Project</h2>
+        <p>Estimates only. No account required.</p>
+        <p><a href="https://github.com/HumeraShykh/promptkit">GitHub repository</a></p>
+        <p>Built by <a href="https://humerashaikh.com">Humera Shaikh</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 PromptKit</div>
   </div>
 </footer>

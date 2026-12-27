@@ -145,7 +145,15 @@ export function initRagChunker(): void {
           <div>${chunk.text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</div>
         </article>`;
       })
-      .join('') || '<p class="muted">Paste or drop a document to see live chunks.</p>';
+      .join('') || `<div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="4" y="4" width="7" height="7" rx="1.4" />
+            <rect x="13" y="4" width="7" height="7" rx="1.4" />
+            <rect x="4" y="13" width="7" height="7" rx="1.4" />
+            <rect x="13" y="13" width="7" height="7" rx="1.4" />
+          </svg>
+          <div><strong>No chunks yet</strong>Paste a document or click Load Example to preview overlapping chunks.</div>
+        </div>`;
   };
 
   const loadFile = async (file: File) => {

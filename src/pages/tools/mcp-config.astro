@@ -50,15 +50,20 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
         </label>
       </div>
     </section>
-    <section class="panel stack">
+    <section class="panel">
       <div class="pane-head">
-        <h2>Live preview · <span id="mcp-filename">mcp.json</span></h2>
-        <div class="row">
-          <button class="btn secondary" id="copy-mcp" type="button">Copy Output</button>
-          <button class="btn" id="download-mcp" type="button">Download</button>
-        </div>
+        <h2>Live preview</h2>
       </div>
-      <pre class="code" id="mcp-preview"></pre>
+      <div class="editor-frame">
+        <div class="editor-bar">
+          <span class="file-badge" id="mcp-filename">mcp.json</span>
+          <div class="row action-row">
+            <button class="btn secondary sm" id="copy-mcp" type="button">Copy</button>
+            <button class="btn sm" id="download-mcp" type="button">Download</button>
+          </div>
+        </div>
+        <pre class="code" id="mcp-preview"></pre>
+      </div>
     </section>
   </div>
 </ToolLayout>

@@ -25,8 +25,14 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
       <div class="stat"><b>Local</b><span>Diff stays in-browser</span></div>
     </div>
     <div class="diff">
-      <pre id="diff-a"></pre>
-      <pre id="diff-b"></pre>
+      <div class="diff-pane panel">
+        <h3>Removed / Original</h3>
+        <pre id="diff-a"></pre>
+      </div>
+      <div class="diff-pane panel">
+        <h3>Added / Revised</h3>
+        <pre id="diff-b"></pre>
+      </div>
     </div>
     <section class="panel stack">
       <div class="pane-head">

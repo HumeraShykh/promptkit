@@ -12,7 +12,13 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
   <div class="studio">
     <section class="panel stack">
       <div class="pane-head"><h2>Document</h2></div>
-      <div class="dropzone" id="dropzone">Drop a .txt or .md file here, or choose one below. Files stay on this device.</div>
+      <div class="dropzone" id="dropzone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M12 16V5M8 8.5 12 4.5 16 8.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-2.5" stroke-linecap="round" />
+        </svg>
+        <span>Drop a .txt or .md file here, or choose one below. Files stay on this device.</span>
+      </div>
       <label class="field">Upload document
         <input id="doc-file" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" />
       </label>
@@ -44,10 +50,10 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
     <section class="panel stack">
       <div class="pane-head">
         <h2>Live chunks · <span id="chunk-count">0</span></h2>
-        <div class="row">
-          <button class="btn secondary" id="copy-json" type="button">Copy Output</button>
-          <button class="btn secondary" id="export-json" type="button">Download JSON</button>
-          <button class="btn" id="export-md" type="button">Download Markdown</button>
+        <div class="row action-row">
+          <button class="btn secondary sm" id="copy-json" type="button">Copy</button>
+          <button class="btn secondary sm" id="export-json" type="button">JSON</button>
+          <button class="btn sm" id="export-md" type="button">Markdown</button>
         </div>
       </div>
       <div class="chunks" id="chunk-list"></div>

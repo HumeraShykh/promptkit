@@ -110,8 +110,10 @@ export function initPromptDiff(): void {
     const delta = bTokens - aTokens;
     deltaEl.textContent = `${delta > 0 ? '+' : ''}${formatNumber(delta)} tokens`;
     const ops = lcsDiff(left.value.split('\n'), right.value.split('\n'));
-    leftView.innerHTML = renderSide(ops, 'left') || '<div class="muted">Prompt A is empty.</div>';
-    rightView.innerHTML = renderSide(ops, 'right') || '<div class="muted">Prompt B is empty.</div>';
+    const empty = !left.value.trim() && !right.value.trim();
+    const emptyState = `<div class="empty-state"><strong>No diff yet</strong>Paste two prompts above or click Load Example to inspect token and line changes.</div>`;
+    leftView.innerHTML = empty ? emptyState : renderSide(ops, 'left') || '<div class="muted">Prompt A is empty.</div>';
+    rightView.innerHTML = empty ? emptyState : renderSide(ops, 'right') || '<div class="muted">Prompt B is empty.</div>';
   };
 
   left.addEventListener('input', render);

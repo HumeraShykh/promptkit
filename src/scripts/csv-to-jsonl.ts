@@ -50,7 +50,7 @@ export function initCsvToJsonl(): void {
     const lines = rowsToJsonl(rows, map, formatSelect.value as FineTuneFormat);
     jsonl = lines.join('\n');
     countEl.textContent = String(lines.length);
-    preview.textContent = jsonl || 'Map at least a user column to preview JSONL lines.';
+    preview.textContent = jsonl || 'Paste a CSV or click Load Example to preview JSONL lines.';
   };
 
   input.addEventListener('input', () => {
