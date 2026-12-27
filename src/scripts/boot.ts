@@ -1,9 +1,13 @@
 import { flash } from './clipboard';
+import { initCacheRoi } from './cache-roi';
 import { initCsvToJsonl } from './csv-to-jsonl';
 import { initJsonValidator } from './json-validator';
+import { initLicense } from './license';
 import { initMcpConfig } from './mcp-config';
 import { mountCounters, mountMagnetic, mountMetricPulses, mountReveals, mountScrollMotion, mountStatusBadge } from './motion';
+import { initPricing } from './pricing';
 import { initPromptDiff } from './prompt-diff';
+import { initPromptSecurity } from './prompt-security';
 import { initRagChunker } from './rag-chunker';
 import { initThemeToggle } from './theme';
 import { mountTiltCards } from './tilt';
@@ -20,6 +24,7 @@ export function boot(): void {
   document.body.dataset.promptkitBooted = '1';
 
   initThemeToggle();
+  initLicense();
   markMagnetic();
   mountMagnetic();
   mountReveals();
@@ -32,6 +37,7 @@ export function boot(): void {
 
   document.querySelector('#clear-tool')?.addEventListener('click', (event) => {
     document.querySelectorAll<HTMLTextAreaElement | HTMLInputElement>('textarea, input[type="text"], input[type="file"], input[type="number"]').forEach((el) => {
+      if (el.id === 'license-key') return;
       if (el instanceof HTMLInputElement && el.type === 'file') el.value = '';
       else if (el.id === 'chunk-size') el.value = '500';
       else if (el.id === 'chunk-overlap') el.value = '50';
@@ -39,6 +45,10 @@ export function boot(): void {
     });
     const slider = document.querySelector<HTMLInputElement>('#output-tokens');
     if (slider) slider.value = '256';
+    const cacheHit = document.querySelector<HTMLInputElement>('#cache-hit');
+    if (cacheHit) cacheHit.value = '70';
+    const customRequests = document.querySelector<HTMLInputElement>('#custom-requests');
+    if (customRequests) customRequests.value = '100000';
     const userSelect = document.querySelector<HTMLSelectElement>('#map-user');
     if (userSelect) userSelect.dataset.ready = '';
     document.querySelectorAll('textarea, input, select').forEach((el) => {
@@ -54,6 +64,9 @@ export function boot(): void {
   if (document.querySelector('#csv-input')) initCsvToJsonl();
   if (document.querySelector('#mcp-client')) initMcpConfig();
   if (document.querySelector('#prompt-a')) initPromptDiff();
+  if (document.querySelector('#security-input')) initPromptSecurity();
+  if (document.querySelector('#cache-input')) initCacheRoi();
+  if (document.querySelector('#billing-toggle')) initPricing();
 }
 
 export function startApp(): void {

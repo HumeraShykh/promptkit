@@ -3,20 +3,24 @@ import { TOOLS } from '../data/tools';
 
 const positions: Record<string, { x: number; y: number; label: string }> = {
   tokens: { x: 50, y: 10, label: 'Tokens' },
-  rag: { x: 86, y: 28, label: 'RAG Chunker' },
-  json: { x: 86, y: 72, label: 'JSON Fixer' },
-  csv: { x: 50, y: 90, label: 'CSV → JSONL' },
-  mcp: { x: 14, y: 72, label: 'MCP Config' },
-  diff: { x: 14, y: 28, label: 'Prompt Diff' },
+  security: { x: 76, y: 20, label: 'Security' },
+  rag: { x: 82, y: 42, label: 'RAG Chunker' },
+  json: { x: 80, y: 68, label: 'JSON Fixer' },
+  csv: { x: 64, y: 88, label: 'CSV → JSONL' },
+  cache: { x: 36, y: 88, label: 'Cache ROI' },
+  mcp: { x: 20, y: 68, label: 'MCP Config' },
+  diff: { x: 18, y: 42, label: 'Prompt Diff' },
 };
 
 const paths: Record<string, string> = {
-  tokens: 'M 320 210 C 320 150, 320 110, 320 72',
-  rag: 'M 320 210 C 400 190, 470 150, 530 118',
-  json: 'M 320 210 C 400 230, 470 270, 530 302',
-  csv: 'M 320 210 C 320 270, 320 310, 320 348',
-  mcp: 'M 320 210 C 240 230, 170 270, 110 302',
-  diff: 'M 320 210 C 240 190, 170 150, 110 118',
+  tokens: 'M 320 210 C 320 150, 320 110, 320 62',
+  security: 'M 320 210 C 380 170, 440 120, 486 96',
+  rag: 'M 320 210 C 400 200, 470 180, 524 176',
+  json: 'M 320 210 C 400 230, 470 260, 512 286',
+  csv: 'M 320 210 C 360 270, 390 320, 410 370',
+  cache: 'M 320 210 C 280 270, 250 320, 230 370',
+  mcp: 'M 320 210 C 240 230, 170 260, 128 286',
+  diff: 'M 320 210 C 240 200, 170 180, 116 176',
 };
 ---
 <div class="mind-map" id="mind-map">

@@ -1,0 +1,16 @@
+<dialog class="license-modal" id="license-modal" aria-labelledby="license-title">
+  <form method="dialog" class="license-card">
+    <div class="pane-head">
+      <h2 id="license-title">Start a trial or activate a license</h2>
+      <button class="btn secondary sm" id="license-close" type="button">Close</button>
+    </div>
+    <p class="muted">Activate a 7-day local trial now, or paste a PromptKit license key. Checkout URLs can be plugged in later. Nothing is uploaded.</p>
+    <p id="license-status" class="license-status">No trial or license is active yet.</p>
+    <button class="btn" id="start-trial" type="button" data-magnetic>Start 7-Day Free Trial</button>
+    <label class="field">License key
+      <input id="license-key" type="text" placeholder="PK-PRO-STANDARD-XXXXXX" autocomplete="off" />
+    </label>
+    <p id="license-error" class="err" role="status"></p>
+    <button class="btn secondary" id="activate-license" type="button" data-magnetic>Activate License Key</button>
+  </form>
+</dialog>

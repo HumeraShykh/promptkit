@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/tools';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'PromptKit commercial plans',
+  description: 'Local AI workbench plans with a 7-day free trial.',
+  brand: SITE.name,
+  url: `${SITE.url}/pricing`,
+};
+
+const tiers = [
+  {
+    id: 'basic',
+    name: 'Basic',
+    price: 4,
+    color: '#4F46E5',
+    blurb: 'Higher local limits for daily prompt work.',
+    features: ['50k character workspace', '500 CSV rows', 'Ad-free workspace', 'Unlimited local history', 'JSON and Markdown exports'],
+  },
+  {
+    id: 'standard',
+    name: 'Standard',
+    price: 9,
+    color: '#06B6D4',
+    popular: true,
+    blurb: 'The full commercial calculator and export kit.',
+    features: ['Unlimited characters', '10k+ CSV to JSONL rows', 'Prompt Cache and Monthly ROI', 'RAG Noise Cleaner and Python export', 'Custom model pricing profiles'],
+  },
+  {
+    id: 'premium',
+    name: 'Premium',
+    price: 15,
+    color: '#8B5CF6',
+    blurb: 'Security, audit, and client-ready reporting.',
+    features: ['Prompt Security and PII scanner', 'MCP Token and Schema Auditor', 'Batch multi-file chunking', 'CSV and Markdown cost reports', 'Cloud Prompt Library sync'],
+  },
+  {
+    id: 'ultra',
+    name: 'Ultra',
+    price: 40,
+    color: '#F59E0B',
+    blurb: 'Team seats, registry, and white-label delivery.',
+    features: ['Up to 5 team seats', 'Shared Prompt and MCP Registry', 'White-label client reports', 'API and CLI access', 'Priority support'],
+  },
+];
+
+const comparison = [
+  ['Local execution', 'Yes', 'Yes', 'Yes', 'Yes'],
+  ['Character limit', '50k', 'Unlimited', 'Unlimited', 'Unlimited'],
+  ['CSV to JSONL rows', '500', '10k+', '10k+', '10k+'],
+  ['Cache ROI calculator', '—', 'Yes', 'Yes', 'Yes'],
+  ['Prompt Security scanner', '—', '—', 'Yes', 'Yes'],
+  ['Client cost reports', 'JSON / MD', 'JSON / MD', 'CSV / MD', 'White-label'],
+  ['Team seats', '1', '1', '1', '5'],
+  ['API / CLI', '—', '—', '—', 'Yes'],
+];
+---
+<BaseLayout
+  title="Pricing · PromptKit"
+  description="Compare PromptKit Basic, Standard, Premium, and Ultra plans. Start a 7-day free trial or activate a license key locally."
+  path="/pricing"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <section class="tool-hero pricing-hero">
+      <p class="kicker reveal">7-Day Free Trial</p>
+      <h1 class="reveal">Commercial plans for a private AI workbench</h1>
+      <p class="lede reveal">Keep every prompt in this browser. Start a local trial, or activate a license key when checkout is connected.</p>
+      <div class="billing-toggle reveal">
+        <span>Monthly</span>
+        <label class="switch">
+          <input id="billing-toggle" type="checkbox" />
+          <span></span>
+        </label>
+        <span>Yearly (Save 20%)</span>
+      </div>
+    </section>
+
+    <section class="pricing-grid">
+      {tiers.map((tier) => (
+        <article class={`tilt-card reveal pricing-card ${tier.popular ? 'is-popular' : ''}`} style={`--tool:${tier.color}`}>
+          {tier.popular && <p class="popular-badge">Most Popular</p>}
+          <h2>{tier.name}</h2>
+          <p class="price"><b data-plan-price={tier.id}>${tier.price}</b> <span data-plan-period>/mo</span></p>
+          <p>{tier.blurb}</p>
+          <ul>
+            {tier.features.map((feature) => <li>{feature}</li>)}
+          </ul>
+          <button class="btn" type="button" data-open-license data-magnetic>Start 7-Day Free Trial</button>
+        </article>
+      ))}
+    </section>
+
+    <section class="section">
+      <div class="section-head reveal">
+        <div>
+          <h2>Feature comparison</h2>
+          <p>Every plan stays local-first. Paid tiers raise limits and unlock commercial workflows.</p>
+        </div>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Basic</th>
+              <th>Standard</th>
+              <th>Premium</th>
+              <th>Ultra</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparison.map((row) => (
+              <tr>
+                {row.map((cell) => <td>{cell}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <div class="section-head reveal">
+        <div>
+          <h2>FAQ</h2>
+          <p>Billing, trial, and privacy answers for the commercial workbench.</p>
+        </div>
+      </div>
+      <details class="reveal" open>
+        <summary>How does the 7-day free trial work?</summary>
+        <p>Start the trial in the license modal. PromptKit stores the trial start time in this browser for 7 days. No account is required.</p>
+      </details>
+      <details class="reveal">
+        <summary>Which cards and checkout will you support?</summary>
+        <p>Paid checkout is ready for Lemon Squeezy and global cards. Until those URLs are connected, you can activate a PK-PRO- license key locally.</p>
+      </details>
+      <details class="reveal">
+        <summary>Does a paid plan upload my prompts?</summary>
+        <p>No. PromptKit still runs in the browser. Trials and license keys stay in localStorage on this device.</p>
+      </details>
+      <details class="reveal">
+        <summary>Can I switch from monthly to yearly?</summary>
+        <p>Yes. Yearly billing shows a 20% lower monthly equivalent. The toggle only changes the displayed price on this page.</p>
+      </details>
+    </section>
+
+    <div class="pricing-actions reveal">
+      <button class="btn" type="button" data-open-license data-magnetic>Start 7-Day Free Trial</button>
+      <button class="btn secondary" type="button" data-open-license data-magnetic>Activate License Key</button>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SITE, TOOLS } from '../data/tools';
 
-const paths = ['/', ...TOOLS.map((tool) => tool.href)];
+const paths = ['/', '/pricing', ...TOOLS.map((tool) => tool.href)];
 
 export const GET: APIRoute = () => {
   const urls = paths

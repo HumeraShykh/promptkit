@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LicenseModal from '../components/LicenseModal.astro';
 import { SITE } from '../data/tools';
 
 interface Props {
@@ -70,6 +71,7 @@ const fullTitle = title.includes('PromptKit') ? title : `${title} · PromptKit`;
       <slot />
     </main>
     <Footer />
+    <LicenseModal />
     <script>
       import { startApp } from '../scripts/boot';
       startApp();

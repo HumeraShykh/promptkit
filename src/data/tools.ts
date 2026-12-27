@@ -63,6 +63,24 @@ export const TOOLS: Tool[] = [
     color: '#F43F5E',
     mapId: 'diff',
   },
+  {
+    slug: 'prompt-security',
+    href: '/tools/prompt-security',
+    name: 'Prompt Security',
+    short: 'Security',
+    blurb: 'Scan prompts for injection, PII, leaked secrets, and missing guardrails.',
+    color: '#0EA5E9',
+    mapId: 'security',
+  },
+  {
+    slug: 'cache-roi',
+    href: '/tools/cache-roi',
+    name: 'Cache ROI',
+    short: 'Cache',
+    blurb: 'Estimate monthly and annual savings from prompt caching across major models.',
+    color: '#84CC16',
+    mapId: 'cache',
+  },
 ];
 
 export const SITE = {

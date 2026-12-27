@@ -54,7 +54,7 @@ export function pulseMetric(el: Element | null): void {
 }
 
 export function mountMetricPulses(): void {
-  const selectors = ['#stat-tokens', '#stat-words', '#stat-chars', '#chunk-count', '#json-status', '#jsonl-count', '#token-delta', '#tokens-a', '#tokens-b'];
+  const selectors = ['#stat-tokens', '#stat-words', '#stat-chars', '#chunk-count', '#json-status', '#jsonl-count', '#token-delta', '#tokens-a', '#tokens-b', '#safety-score', '#monthly-savings'];
   selectors.forEach((selector) => {
     const el = document.querySelector(selector);
     if (!el) return;
@@ -66,7 +66,7 @@ export function mountMetricPulses(): void {
 const STATUS_LINES = [
   'Local in this browser',
   'No upload, no account',
-  'Six tools, one studio',
+  'Eight tools, one studio',
 ];
 
 export function mountStatusBadge(): void {

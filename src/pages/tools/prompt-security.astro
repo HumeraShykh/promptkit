@@ -1,0 +1,49 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+<ToolLayout
+  title="Prompt Security & PII Scanner"
+  description="Scan prompts locally for injection patterns, PII, leaked secrets, and missing guardrails. Redact findings and download an audit report."
+  path="/tools/prompt-security"
+  slug="prompt-security"
+  heading="Prompt Security and PII Scanner"
+  lede="Paste a system prompt or user input to score injection risk, PII leaks, secret exposure, and missing guardrails — all in this browser."
+>
+  <div class="studio">
+    <section class="panel stack">
+      <div class="pane-head">
+        <h2>Prompt</h2>
+        <div class="row action-row">
+          <button class="btn sm" id="auto-redact" type="button">Auto-Redact PII & Secrets</button>
+        </div>
+      </div>
+      <label class="field">System prompt or user input
+        <textarea id="security-input" placeholder="Paste a system prompt, tool instruction, or user message"></textarea>
+      </label>
+      <p class="note">The scanner looks for jailbreak overrides, emails, phones, SSNs, payment cards, API keys, and missing format or refusal rules.</p>
+    </section>
+
+    <section class="panel stack">
+      <div class="pane-head">
+        <h2>Safety audit</h2>
+        <div class="row action-row">
+          <button class="btn sm" id="copy-hardened" type="button">Copy Hardened Prompt</button>
+          <button class="btn secondary sm" id="download-audit" type="button">Download Audit Report</button>
+        </div>
+      </div>
+      <div class="score-row">
+        <div class="safety-ring" id="safety-ring" data-tone="idle">
+          <b id="safety-score">—</b>
+          <span>Safety score</span>
+        </div>
+        <p class="note">100 is clean. Critical findings drop the score faster than warnings.</p>
+      </div>
+      <div id="finding-list" class="finding-list">
+        <div class="empty-state"><strong>Scan is empty</strong>Paste a prompt or click Load Example to score injection, PII, secrets, and guardrails.</div>
+      </div>
+      <label class="field">Hardened prompt
+        <textarea id="hardened-prompt" readonly placeholder="Redacted and guardrailed prompt appears here"></textarea>
+      </label>
+    </section>
+  </div>
+</ToolLayout>

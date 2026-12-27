@@ -1,0 +1,67 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+<ToolLayout
+  title="Prompt Cache & Monthly ROI Calculator"
+  description="Estimate monthly and annual prompt-cache savings across Claude, GPT-4o, and Gemini. Detect cache-breaking timestamps and user variables locally."
+  path="/tools/cache-roi"
+  slug="cache-roi"
+  heading="Prompt Cache and Monthly ROI Calculator"
+  lede="Paste a prompt, set monthly volume and cache hit rate, then compare cache-miss and cache-hit API cost across major models."
+>
+  <div class="studio">
+    <section class="panel stack">
+      <div class="pane-head"><h2>Prompt and volume</h2></div>
+      <label class="field">Prompt
+        <textarea id="cache-input" placeholder="Paste the reusable system prompt or prefix"></textarea>
+      </label>
+      <div class="field">
+        Requests / month
+        <div class="row" id="request-presets">
+          <button class="btn secondary sm" type="button" data-requests="10000">10k</button>
+          <button class="btn secondary sm" type="button" data-requests="100000">100k</button>
+          <button class="btn secondary sm" type="button" data-requests="500000">500k</button>
+          <button class="btn secondary sm" type="button" data-requests="1000000">1M</button>
+        </div>
+      </div>
+      <label class="field">Custom requests
+        <input id="custom-requests" type="number" min="0" step="1000" value="100000" />
+      </label>
+      <label class="field">Cache hit rate: <strong id="cache-hit-value">70%</strong>
+        <input id="cache-hit" type="range" min="0" max="100" step="1" value="70" />
+      </label>
+      <p class="note">Token counts are local estimates. Cache hit prices are published list-price approximations and can change.</p>
+    </section>
+
+    <section class="panel stack">
+      <div class="pane-head">
+        <h2>Monthly ROI</h2>
+        <div class="row action-row">
+          <button class="btn sm" id="copy-roi" type="button">Copy Summary</button>
+          <button class="btn secondary sm" id="download-roi-csv" type="button">CSV</button>
+          <button class="btn secondary sm" id="download-roi-md" type="button">Markdown</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="cache-tokens">0</b><span>Prompt tokens</span></div>
+        <div class="stat"><b id="monthly-savings">$0.00</b><span>Avg monthly savings</span></div>
+        <div class="stat"><b id="annual-savings">$0.00</b><span>Avg annual savings</span></div>
+      </div>
+      <div id="cache-warnings"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Model</th>
+              <th>Cache miss / mo</th>
+              <th>With cache / mo</th>
+              <th>Savings</th>
+            </tr>
+          </thead>
+          <tbody id="roi-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</ToolLayout>
