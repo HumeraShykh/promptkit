@@ -6,13 +6,16 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
   description="Estimate tokens in real time and compare input/output API cost for GPT-4o, GPT-4.1, o3-mini, Claude 3.7 Sonnet, Haiku, Gemini 2.5, and Grok 3."
   path="/tools/token-counter"
   slug="token-counter"
-  heading="Token Counter & API Cost Calculator"
-  lede="Paste a prompt to see words, characters, and estimated tokens, then compare input and output cost across major models. Adjust the output-token slider and copy a summary."
+  heading="Token Counter and API Cost Calculator"
+  lede="Paste a prompt to see words, characters, and estimated tokens, then compare input and output cost across major models."
 >
-  <div class="stack">
+  <div class="studio">
     <section class="panel stack">
+      <div class="pane-head">
+        <h2>Prompt</h2>
+      </div>
       <label class="field">Prompt or document
-        <textarea id="prompt-input" placeholder="Paste a prompt, system message, or document…"></textarea>
+        <textarea id="prompt-input" placeholder="Paste a prompt, system message, or document"></textarea>
       </label>
       <div class="stats">
         <div class="stat"><b id="stat-words">0</b><span>Words</span></div>
@@ -23,13 +26,13 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
       <label class="field">Assumed output tokens: <strong id="output-tokens-value">256</strong>
         <input id="output-tokens" type="range" min="0" max="8192" step="16" value="256" />
       </label>
-      <p class="note">Token counts are local estimates (~4 characters per token, with CJK counted per character). They are useful for planning and are not a vendor tokenizer.</p>
+      <p class="note">Token counts are local estimates, about 4 characters per token, with CJK counted per character. They are not a vendor tokenizer.</p>
     </section>
 
     <section class="panel">
-      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+      <div class="pane-head">
         <h2>Side-by-side API cost</h2>
-        <button class="btn" id="copy-summary" type="button">Copy Summary</button>
+        <button class="btn" id="copy-summary" type="button">Copy summary</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -45,7 +48,7 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
           <tbody id="cost-body"></tbody>
         </table>
       </div>
-      <p class="note">Prices are published list prices in USD per 1 million tokens and can change. Gemini 2.5 Pro uses the ≤200K context tier.</p>
+      <p class="note">Prices are published list prices in USD per 1 million tokens and can change. Gemini 2.5 Pro uses the 200K context tier.</p>
     </section>
   </div>
 </ToolLayout>

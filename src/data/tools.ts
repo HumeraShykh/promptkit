@@ -4,7 +4,6 @@ export type Tool = {
   name: string;
   short: string;
   blurb: string;
-  accent: string;
 };
 
 export const TOOLS: Tool[] = [
@@ -12,54 +11,48 @@ export const TOOLS: Tool[] = [
     slug: 'token-counter',
     href: '/tools/token-counter',
     name: 'Token Counter',
-    short: 'Tokens & cost',
-    blurb: 'Estimate tokens and compare input/output API cost across major models.',
-    accent: '#22d3ee',
+    short: 'Tokens',
+    blurb: 'Estimate tokens and compare input and output API cost across major models.',
   },
   {
     slug: 'rag-chunker',
     href: '/tools/rag-chunker',
     name: 'RAG Chunker',
-    short: 'Chunk docs',
-    blurb: 'Split .txt and .md files into overlapping chunks for retrieval pipelines.',
-    accent: '#a78bfa',
+    short: 'Chunker',
+    blurb: 'Split text and markdown into overlapping chunks for retrieval pipelines.',
   },
   {
     slug: 'json-validator',
     href: '/tools/json-validator',
     name: 'JSON Validator',
-    short: 'Fix JSON',
-    blurb: 'Validate, auto-fix common LLM JSON issues, pretty-print, and minify.',
-    accent: '#34d399',
+    short: 'JSON',
+    blurb: 'Validate, repair common LLM JSON issues, pretty-print, and minify.',
   },
   {
     slug: 'csv-to-jsonl',
     href: '/tools/csv-to-jsonl',
     name: 'CSV to JSONL',
-    short: 'Fine-tune',
-    blurb: 'Map CSV columns to chat roles and download OpenAI or Anthropic JSONL.',
-    accent: '#fbbf24',
+    short: 'JSONL',
+    blurb: 'Map CSV columns to chat roles and download fine-tuning JSONL.',
   },
   {
     slug: 'mcp-config',
     href: '/tools/mcp-config',
     name: 'MCP Config',
-    short: 'MCP builder',
-    blurb: 'Generate Cursor, Claude Code, Codex, and Gemini CLI MCP configs.',
-    accent: '#fb7185',
+    short: 'MCP',
+    blurb: 'Generate Cursor, Claude Code, Codex, and Gemini CLI server configs.',
   },
   {
     slug: 'prompt-diff',
     href: '/tools/prompt-diff',
     name: 'Prompt Diff',
-    short: 'Diff & compress',
-    blurb: 'Compare two prompts, count token delta, and compress filler locally.',
-    accent: '#60a5fa',
+    short: 'Diff',
+    blurb: 'Compare two prompts, measure token delta, and compress filler locally.',
   },
 ];
 
 export const SITE = {
   name: 'PromptKit',
-  url: 'https://promptkit.vercel.app',
+  url: 'https://promptkit-humeras-projects.vercel.app',
   tagline: 'Local AI developer tools that never leave your browser.',
 };

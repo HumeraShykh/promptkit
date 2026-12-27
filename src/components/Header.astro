@@ -14,5 +14,13 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         <a href={tool.href} aria-current={path === tool.href ? 'page' : undefined}>{tool.short}</a>
       ))}
     </nav>
+    <details class="mobile-nav">
+      <summary>Tools</summary>
+      <div class="mobile-panel">
+        {TOOLS.map((tool) => (
+          <a href={tool.href} aria-current={path === tool.href ? 'page' : undefined}>{tool.name}</a>
+        ))}
+      </div>
+    </details>
   </div>
 </header>

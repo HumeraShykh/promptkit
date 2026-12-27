@@ -8,8 +8,8 @@ const { current } = Astro.props;
 const others = TOOLS.filter((tool) => tool.slug !== current);
 ---
 <section class="continue-bar" aria-label="Continue with another tool">
-  <h2>Continue with…</h2>
-  <p class="muted">Jump to the next local tool. Nothing is uploaded between steps.</p>
+  <h2>Continue with...</h2>
+  <p class="muted">Open the next local tool without leaving this session.</p>
   <div class="continue-links">
     {others.map((tool) => (
       <a href={tool.href}>{tool.name}</a>

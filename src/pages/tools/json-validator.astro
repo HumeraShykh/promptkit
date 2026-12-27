@@ -6,17 +6,18 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
   description="Validate JSON with line and column errors, auto-fix common LLM JSON issues, pretty-print, minify, copy, and download — all locally."
   path="/tools/json-validator"
   slug="json-validator"
-  heading="JSON & Structured-Output Validator"
-  lede="Validate JSON with exact line and column highlighting. Auto-fix markdown fences, trailing commas, and single quotes, then pretty-print, minify, copy, or download."
+  heading="JSON and Structured-Output Validator"
+  lede="Validate JSON with exact line and column highlighting. Repair markdown fences, trailing commas, and single quotes, then pretty-print or minify."
 >
-  <div class="grid-2">
+  <div class="studio">
     <section class="panel stack">
+      <div class="pane-head"><h2>Input</h2></div>
       <label class="field">JSON or LLM structured output
-        <textarea id="json-input" placeholder='{"ok": true} or paste a fenced ```json block'></textarea>
+        <textarea id="json-input" placeholder='{"ok": true} or paste a fenced json block'></textarea>
       </label>
       <div class="row">
-        <button class="btn" id="auto-fix" type="button">Auto-Fix Common LLM JSON Issues</button>
-        <button class="btn secondary" id="pretty-print" type="button">Pretty-Print</button>
+        <button class="btn" id="auto-fix" type="button">Auto-fix common LLM JSON issues</button>
+        <button class="btn secondary" id="pretty-print" type="button">Pretty-print</button>
         <button class="btn secondary" id="minify-json" type="button">Minify</button>
         <button class="btn secondary" id="copy-json" type="button">Copy</button>
         <button class="btn secondary" id="download-json" type="button">Download</button>
@@ -25,7 +26,7 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
       <div class="error-box" id="json-error" hidden></div>
     </section>
     <section class="panel stack">
-      <h2>Preview</h2>
+      <div class="pane-head"><h2>Preview</h2></div>
       <pre class="code" id="json-preview"></pre>
     </section>
   </div>

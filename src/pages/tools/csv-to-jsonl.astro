@@ -7,15 +7,16 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
   path="/tools/csv-to-jsonl"
   slug="csv-to-jsonl"
   heading="CSV to JSONL Fine-Tuning Converter"
-  lede="Paste or upload a CSV, map columns to system, user, and assistant roles, preview live JSONL, and download a .jsonl file for OpenAI or Anthropic fine-tuning."
+  lede="Paste or upload a CSV, map columns to system, user, and assistant roles, then preview and download JSONL."
 >
-  <div class="grid-2">
+  <div class="studio">
     <section class="panel stack">
+      <div class="pane-head"><h2>CSV</h2></div>
       <label class="field">Upload CSV
         <input id="csv-file" type="file" accept=".csv,text/csv" />
       </label>
       <label class="field">CSV
-        <textarea id="csv-input" placeholder="system,user,assistant&#10;You are helpful.,Hello,Hi there"></textarea>
+        <textarea id="csv-input" placeholder="system,user,assistant"></textarea>
       </label>
       <div class="grid-3">
         <label class="field">system column
@@ -36,9 +37,12 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
       </label>
     </section>
     <section class="panel stack">
-      <div class="row" style="justify-content:space-between;">
+      <div class="pane-head">
         <h2>Live JSONL · <span id="jsonl-count">0</span> lines</h2>
-        <button class="btn" id="download-jsonl" type="button">Download .jsonl</button>
+        <div class="row">
+          <button class="btn secondary" id="copy-jsonl" type="button">Copy</button>
+          <button class="btn" id="download-jsonl" type="button">Download .jsonl</button>
+        </div>
       </div>
       <pre class="code" id="jsonl-preview"></pre>
     </section>

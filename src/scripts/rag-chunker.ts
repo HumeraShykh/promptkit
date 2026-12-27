@@ -11,7 +11,7 @@ type Chunk = {
   chars: number;
 };
 
-const COLORS = ['#164e63', '#312e81', '#3f3f46', '#365314', '#7c2d12', '#1e3a8a'];
+const COLORS = ['#5e6ad2', '#4b5568', '#3f4a63', '#55607a', '#46506a', '#5a647c'];
 
 function splitUnits(text: string, mode: Mode): string[] {
   const normalized = text.replace(/\r\n/g, '\n').trim();
@@ -140,7 +140,7 @@ export function initRagChunker(): void {
     list.innerHTML = latest
       .map((chunk) => {
         const color = COLORS[(chunk.index - 1) % COLORS.length];
-        return `<article class="chunk" style="background:${color}33;border-color:${color}">
+        return `<article class="chunk" style="border-color:${color}66;box-shadow:inset 3px 0 0 ${color}">
           <header><span>Chunk ${chunk.index}</span><span>${chunk.tokens} tokens · ${chunk.chars} chars</span></header>
           <div>${chunk.text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</div>
         </article>`;
@@ -182,7 +182,24 @@ export function initRagChunker(): void {
   });
   copyJson.addEventListener('click', async () => {
     const ok = await copyText(JSON.stringify(latest, null, 2));
-    if (ok) flash(copyJson, 'Copied JSON');
+    if (ok) flash(copyJson, 'Copied!');
+  });
+  document.querySelector('#load-example')?.addEventListener('click', () => {
+    input.value = [
+      '# Retrieval notes',
+      '',
+      'PromptKit chunks documents locally so a retrieval pipeline can index them without uploading source files.',
+      '',
+      '## Chunk size',
+      'Keep chunks large enough to preserve meaning. Overlap helps neighboring passages share context.',
+      '',
+      '## Export',
+      'Inspect each chunk, then export JSON or Markdown for the next local step.',
+    ].join('\n');
+    sizeInput.value = '180';
+    overlapInput.value = '24';
+    modeSelect.value = 'heading';
+    render();
   });
   render();
 }

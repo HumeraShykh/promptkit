@@ -72,10 +72,14 @@ export function initJsonValidator(): void {
   });
   copyBtn.addEventListener('click', async () => {
     const ok = await copyText(input.value);
-    if (ok) flash(copyBtn);
+    if (ok) flash(copyBtn, 'Copied!');
   });
   downloadBtn.addEventListener('click', () => {
     downloadText('promptkit.json', input.value, 'application/json');
+  });
+  document.querySelector('#load-example')?.addEventListener('click', () => {
+    input.value = "```json\n{\n  'ok': true,\n  \"items\": [1, 2, 3,],\n}\n```";
+    render();
   });
   render();
 }

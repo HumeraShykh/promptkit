@@ -1,4 +1,4 @@
-import { downloadText } from './clipboard';
+import { copyText, downloadText, flash } from './clipboard';
 import { parseCsv, rowsToJsonl, type FineTuneFormat, type RoleMap } from './csv';
 
 function fillSelect(select: HTMLSelectElement, headers: string[], optional: boolean): void {
@@ -24,7 +24,8 @@ export function initCsvToJsonl(): void {
   const preview = document.querySelector('#jsonl-preview');
   const countEl = document.querySelector('#jsonl-count');
   const downloadBtn = document.querySelector<HTMLButtonElement>('#download-jsonl');
-  if (!input || !systemSelect || !userSelect || !assistantSelect || !formatSelect || !preview || !countEl || !downloadBtn) return;
+  const copyBtn = document.querySelector<HTMLButtonElement>('#copy-jsonl');
+  if (!input || !systemSelect || !userSelect || !assistantSelect || !formatSelect || !preview || !countEl || !downloadBtn || !copyBtn) return;
 
   let jsonl = '';
 
@@ -66,6 +67,19 @@ export function initCsvToJsonl(): void {
   });
   downloadBtn.addEventListener('click', () => {
     downloadText('promptkit-finetune.jsonl', jsonl, 'application/jsonl');
+  });
+  copyBtn.addEventListener('click', async () => {
+    const ok = await copyText(jsonl);
+    if (ok) flash(copyBtn, 'Copied!');
+  });
+  document.querySelector('#load-example')?.addEventListener('click', () => {
+    input.value = [
+      'system,user,assistant',
+      'You are a concise tutor.,What is a token?,A token is a chunk of text a model reads or writes.',
+      'You are a concise tutor.,Why chunk documents?,Smaller passages retrieve more precisely.',
+    ].join('\n');
+    userSelect.dataset.ready = '';
+    render();
   });
   render();
 }

@@ -84,7 +84,7 @@ export function mountHero(canvas: HTMLCanvasElement): void {
       const a = projected[i];
       const b = projected[j];
       const alpha = 0.18 + ((a.z + b.z) / 2 + 1.7) * 0.18;
-      ctx.strokeStyle = `rgba(125, 211, 252, ${Math.max(0.12, Math.min(0.7, alpha))})`;
+      ctx.strokeStyle = `rgba(154, 164, 232, ${Math.max(0.14, Math.min(0.62, alpha))})`;
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
@@ -97,7 +97,7 @@ export function mountHero(canvas: HTMLCanvasElement): void {
       .forEach((point) => {
         const radius = 3.2 + (point.z + 1.7) * 1.1;
         ctx.beginPath();
-        ctx.fillStyle = point.z > 0 ? '#c4b5fd' : '#67e8f9';
+        ctx.fillStyle = point.z > 0 ? '#c9ceff' : '#8b93d9';
         ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
         ctx.fill();
       });

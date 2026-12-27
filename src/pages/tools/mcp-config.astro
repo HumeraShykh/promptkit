@@ -7,10 +7,11 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
   path="/tools/mcp-config"
   slug="mcp-config"
   heading="MCP Config Generator"
-  lede="Build MCP server configs for Cursor, Claude Code, Codex, and Gemini CLI. Set command, args, env vars, and stdio or HTTP, then copy or download the live preview."
+  lede="Build MCP server configs for Cursor, Claude Code, Codex, and Gemini CLI. Set command, args, env vars, and stdio or HTTP."
 >
-  <div class="grid-2">
+  <div class="studio">
     <section class="panel stack">
+      <div class="pane-head"><h2>Server</h2></div>
       <div class="grid-2">
         <label class="field">Client
           <select id="mcp-client">
@@ -34,13 +35,13 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
         <label class="field">Command
           <input id="mcp-command" type="text" value="npx" />
         </label>
-        <label class="field">Args (comma or newline separated)
+        <label class="field">Args, comma or newline separated
           <textarea id="mcp-args">-y
 @modelcontextprotocol/server-filesystem
 /tmp</textarea>
         </label>
-        <label class="field">Env vars (KEY=value, one per line)
-          <textarea id="mcp-env" placeholder="API_KEY=..."></textarea>
+        <label class="field">Env vars, KEY=value, one per line
+          <textarea id="mcp-env" placeholder="API_KEY="></textarea>
         </label>
       </div>
       <div id="http-fields" class="stack" hidden>
@@ -50,7 +51,7 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
       </div>
     </section>
     <section class="panel stack">
-      <div class="row" style="justify-content:space-between;">
+      <div class="pane-head">
         <h2>Live preview · <span id="mcp-filename">mcp.json</span></h2>
         <div class="row">
           <button class="btn secondary" id="copy-mcp" type="button">Copy</button>

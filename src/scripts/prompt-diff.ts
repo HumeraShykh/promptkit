@@ -129,7 +129,12 @@ export function initPromptDiff(): void {
   });
   copyBtn.addEventListener('click', async () => {
     const ok = await copyText(compressedOut.value);
-    if (ok) flash(copyBtn);
+    if (ok) flash(copyBtn, 'Copied!');
+  });
+  document.querySelector('#load-example')?.addEventListener('click', () => {
+    left.value = 'Please write a very clear summary of the notes and kindly keep every name.';
+    right.value = 'Write a clear summary of the notes. Keep every name.';
+    render();
   });
   render();
 }

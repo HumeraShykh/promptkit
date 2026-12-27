@@ -89,7 +89,13 @@ export function initTokenCounter(): void {
   slider.addEventListener('input', render);
   copyBtn.addEventListener('click', async () => {
     const ok = await copyText(summary());
-    if (ok) flash(copyBtn, 'Copied summary');
+    if (ok) flash(copyBtn, 'Copied!');
+  });
+  document.querySelector('#load-example')?.addEventListener('click', () => {
+    input.value =
+      'You are a careful editor. Summarize the notes below in five bullets. Keep every name, flag missing dates, and do not invent facts.';
+    slider.value = '512';
+    render();
   });
   render();
 }

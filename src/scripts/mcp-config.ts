@@ -130,10 +130,20 @@ export function initMcpConfig(): void {
   });
   copyBtn.addEventListener('click', async () => {
     const ok = await copyText(latest.text);
-    if (ok) flash(copyBtn);
+    if (ok) flash(copyBtn, 'Copied!');
   });
   downloadBtn.addEventListener('click', () => {
     downloadText(latest.filename.replace(/^\./, ''), latest.text, latest.language === 'toml' ? 'text/plain' : 'application/json');
+  });
+  document.querySelector('#load-example')?.addEventListener('click', () => {
+    client.value = 'cursor';
+    name.value = 'filesystem';
+    transport.value = 'stdio';
+    command.value = 'npx';
+    args.value = '-y\n@modelcontextprotocol/server-filesystem\n/tmp';
+    env.value = 'LOG_LEVEL=info';
+    url.value = '';
+    render();
   });
   render();
 }

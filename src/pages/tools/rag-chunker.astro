@@ -7,16 +7,17 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
   path="/tools/rag-chunker"
   slug="rag-chunker"
   heading="RAG Document Chunker"
-  lede="Paste or drop a .txt or .md file, choose chunk size and overlap, inspect color-coded chunks with token counts, then export JSON or Markdown."
+  lede="Paste or drop a text or markdown file, choose chunk size and overlap, then inspect live chunks with token counts."
 >
-  <div class="grid-2">
+  <div class="studio">
     <section class="panel stack">
+      <div class="pane-head"><h2>Document</h2></div>
       <div class="dropzone" id="dropzone">Drop a .txt or .md file here, or choose one below. Files stay on this device.</div>
       <label class="field">Upload document
         <input id="doc-file" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" />
       </label>
       <label class="field">Document
-        <textarea id="doc-input" placeholder="Paste documentation, notes, or markdown…"></textarea>
+        <textarea id="doc-input" placeholder="Paste documentation, notes, or markdown"></textarea>
       </label>
       <div class="grid-3">
         <label class="field">Chunk size
@@ -41,7 +42,7 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
       </label>
     </section>
     <section class="panel stack">
-      <div class="row" style="justify-content:space-between;">
+      <div class="pane-head">
         <h2>Live chunks · <span id="chunk-count">0</span></h2>
         <div class="row">
           <button class="btn secondary" id="copy-json" type="button">Copy JSON</button>

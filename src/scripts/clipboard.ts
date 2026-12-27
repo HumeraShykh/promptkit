@@ -28,10 +28,12 @@ export function downloadText(filename: string, text: string, type = 'text/plain'
   URL.revokeObjectURL(url);
 }
 
-export function flash(button: HTMLButtonElement, label = 'Copied'): void {
+export function flash(button: HTMLButtonElement, label = 'Copied!'): void {
   const original = button.textContent ?? '';
   button.textContent = label;
+  button.classList.add('is-copied');
   window.setTimeout(() => {
     button.textContent = original;
+    button.classList.remove('is-copied');
   }, 1200);
 }
