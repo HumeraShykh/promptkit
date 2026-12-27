@@ -131,10 +131,11 @@ export function initPromptDiff(): void {
     const ok = await copyText(compressedOut.value);
     if (ok) flash(copyBtn, 'Copied!');
   });
-  document.querySelector('#load-example')?.addEventListener('click', () => {
+  document.querySelector('#load-example')?.addEventListener('click', (event) => {
     left.value = 'Please write a very clear summary of the notes and kindly keep every name.';
     right.value = 'Write a clear summary of the notes. Keep every name.';
     render();
+    flash(event.currentTarget as HTMLButtonElement, 'Loaded!');
   });
   render();
 }

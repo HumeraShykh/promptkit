@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SponsorSlot from '../components/SponsorSlot.astro';
 import ToolIcon from '../components/ToolIcon.astro';
+import MindMap from '../components/MindMap.astro';
 import { SITE, TOOLS } from '../data/tools';
 
 const jsonLd = {
@@ -16,8 +17,8 @@ const jsonLd = {
 };
 ---
 <BaseLayout
-  title="PromptKit · Local AI developer tools"
-  description="Free, 100% local in-browser AI toolkit: token counter, RAG chunker, JSON validator, CSV to JSONL, MCP config generator, and prompt diff."
+  title="PromptKit · The Instant AI Engineering Workbench"
+  description="Count tokens, chunk RAG documents, fix JSON, convert JSONL datasets, and generate MCP configs. 100% private in your browser, zero sign-up."
   path="/"
   jsonLd={jsonLd}
 >
@@ -27,23 +28,21 @@ const jsonLd = {
       <span class="orb orb-b"></span>
       <span class="orb orb-c"></span>
     </div>
-    <section class="hero">
-      <div>
+    <section class="hero hero-stack">
+      <div class="hero-copy">
         <p class="live-badge reveal"><span class="live-dot"></span> <span id="live-status">Local in this browser</span></p>
-        <p class="kicker reveal">Six local tools for LLM work</p>
-        <h1 class="reveal">A quiet studio for <span class="shimmer">prompt craft</span>.</h1>
+        <h1 class="reveal">The Instant <span class="shimmer">AI Engineering</span> Workbench</h1>
         <p class="lede reveal">
-          Count tokens, chunk documents, repair JSON, convert fine-tuning data, generate MCP configs, and diff prompts.
-          Every result stays on this device.
+          Count tokens, chunk RAG documents, fix JSON, convert JSONL datasets, and generate MCP configs — 100% private in your browser, zero sign-up.
         </p>
         <div class="hero-actions reveal">
-          <a class="btn" href="/tools/token-counter" data-magnetic>Open token counter</a>
-          <a class="btn secondary" href="#tools" data-magnetic>Browse the six tools</a>
+          <a class="btn" href="/tools/token-counter" data-magnetic>Open Token Counter</a>
+          <a class="btn secondary" href="#tools" data-magnetic>Browse all tools</a>
         </div>
       </div>
-      <div class="hero-visual reveal" aria-hidden="true">
-        <canvas id="hero-canvas"></canvas>
-        <div class="hero-caption">Interactive node mesh</div>
+      <div class="hero-visual mind-stage reveal">
+        <MindMap />
+        <p class="hero-caption">Click a tool node to open it</p>
       </div>
     </section>
 
@@ -68,29 +67,29 @@ const jsonLd = {
 
     <section class="trust">
       <article class="reveal">
-        <h3>Local by default</h3>
-        <p>Each tool runs in the browser. Prompts and files never leave this device.</p>
+        <h3>Private by default</h3>
+        <p>Every tool runs in your browser. Prompts, files, and configs never leave this device.</p>
       </article>
       <article class="reveal">
-        <h3>Dedicated routes</h3>
-        <p>Every tool has its own page, so you can bookmark the exact job you came for.</p>
+        <h3>One page per job</h3>
+        <p>Each tool has its own URL, so you can open the exact task you need.</p>
       </article>
       <article class="reveal">
-        <h3>Continue with...</h3>
-        <p>Finish one step and jump to the next tool without hunting through a menu.</p>
+        <h3>Move to the next tool</h3>
+        <p>Finish one step, then jump to the next tool from the bar at the bottom of the page.</p>
       </article>
     </section>
 
     <section class="section" id="tools">
       <div class="section-head reveal">
         <div>
-          <h2>The jobs people come for</h2>
-          <p>Six confirmed tools. Every setting stays on the page.</p>
+          <h2>Six tools for everyday AI engineering</h2>
+          <p>Open a tool, load an example, and copy or download the result.</p>
         </div>
       </div>
       <div class="tool-grid">
         {TOOLS.map((tool) => (
-          <a class="tilt-card reveal" href={tool.href}>
+          <a class="tilt-card reveal door-card" href={tool.href}>
             <ToolIcon slug={tool.slug} />
             <h3>{tool.name}</h3>
             <p>{tool.blurb}</p>

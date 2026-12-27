@@ -134,8 +134,9 @@ export function initMcpConfig(): void {
   });
   downloadBtn.addEventListener('click', () => {
     downloadText(latest.filename.replace(/^\./, ''), latest.text, latest.language === 'toml' ? 'text/plain' : 'application/json');
+    flash(downloadBtn, 'Downloaded!');
   });
-  document.querySelector('#load-example')?.addEventListener('click', () => {
+  document.querySelector('#load-example')?.addEventListener('click', (event) => {
     client.value = 'cursor';
     name.value = 'filesystem';
     transport.value = 'stdio';
@@ -144,6 +145,7 @@ export function initMcpConfig(): void {
     env.value = 'LOG_LEVEL=info';
     url.value = '';
     render();
+    flash(event.currentTarget as HTMLButtonElement, 'Loaded!');
   });
   render();
 }

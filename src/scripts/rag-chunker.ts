@@ -176,15 +176,17 @@ export function initRagChunker(): void {
   });
   exportJson.addEventListener('click', () => {
     downloadText('promptkit-chunks.json', JSON.stringify(latest, null, 2), 'application/json');
+    flash(exportJson, 'Downloaded!');
   });
   exportMd.addEventListener('click', () => {
     downloadText('promptkit-chunks.md', toMarkdown(latest), 'text/markdown');
+    flash(exportMd, 'Downloaded!');
   });
   copyJson.addEventListener('click', async () => {
     const ok = await copyText(JSON.stringify(latest, null, 2));
     if (ok) flash(copyJson, 'Copied!');
   });
-  document.querySelector('#load-example')?.addEventListener('click', () => {
+  document.querySelector('#load-example')?.addEventListener('click', (event) => {
     input.value = [
       '# Retrieval notes',
       '',
@@ -200,6 +202,7 @@ export function initRagChunker(): void {
     overlapInput.value = '24';
     modeSelect.value = 'heading';
     render();
+    flash(event.currentTarget as HTMLButtonElement, 'Loaded!');
   });
   render();
 }

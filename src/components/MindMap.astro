@@ -1,0 +1,42 @@
+---
+const nodes = [
+  { id: 'tokens', href: '/tools/token-counter', label: 'Tokens', x: 50, y: 10 },
+  { id: 'rag', href: '/tools/rag-chunker', label: 'RAG Chunker', x: 86, y: 28 },
+  { id: 'json', href: '/tools/json-validator', label: 'JSON Fixer', x: 86, y: 72 },
+  { id: 'csv', href: '/tools/csv-to-jsonl', label: 'CSV → JSONL', x: 50, y: 90 },
+  { id: 'mcp', href: '/tools/mcp-config', label: 'MCP Config', x: 14, y: 72 },
+  { id: 'diff', href: '/tools/prompt-diff', label: 'Prompt Diff', x: 14, y: 28 },
+];
+
+const paths: Record<string, string> = {
+  tokens: 'M 320 210 C 320 150, 320 110, 320 72',
+  rag: 'M 320 210 C 400 190, 470 150, 530 118',
+  json: 'M 320 210 C 400 230, 470 270, 530 302',
+  csv: 'M 320 210 C 320 270, 320 310, 320 348',
+  mcp: 'M 320 210 C 240 230, 170 270, 110 302',
+  diff: 'M 320 210 C 240 190, 170 150, 110 118',
+};
+---
+<div class="mind-map" id="mind-map">
+  <svg class="mind-links" viewBox="0 0 640 420" aria-hidden="true">
+    {nodes.map((node) => (
+      <path class="mind-link" data-link={node.id} d={paths[node.id]} />
+    ))}
+    {nodes.map((node) => (
+      <path class="mind-pulse" data-link={node.id} d={paths[node.id]} />
+    ))}
+  </svg>
+  <div class="mind-hub">
+    <span>PromptKit</span>
+  </div>
+  {nodes.map((node) => (
+    <a
+      class="mind-node"
+      href={node.href}
+      data-tool={node.id}
+      style={`left:${node.x}%;top:${node.y}%`}
+    >
+      {node.label}
+    </a>
+  ))}
+</div>

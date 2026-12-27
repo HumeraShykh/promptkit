@@ -67,12 +67,13 @@ export function initCsvToJsonl(): void {
   });
   downloadBtn.addEventListener('click', () => {
     downloadText('promptkit-finetune.jsonl', jsonl, 'application/jsonl');
+    flash(downloadBtn, 'Downloaded!');
   });
   copyBtn.addEventListener('click', async () => {
     const ok = await copyText(jsonl);
     if (ok) flash(copyBtn, 'Copied!');
   });
-  document.querySelector('#load-example')?.addEventListener('click', () => {
+  document.querySelector('#load-example')?.addEventListener('click', (event) => {
     input.value = [
       'system,user,assistant',
       'You are a concise tutor.,What is a token?,A token is a chunk of text a model reads or writes.',
@@ -80,6 +81,7 @@ export function initCsvToJsonl(): void {
     ].join('\n');
     userSelect.dataset.ready = '';
     render();
+    flash(event.currentTarget as HTMLButtonElement, 'Loaded!');
   });
   render();
 }

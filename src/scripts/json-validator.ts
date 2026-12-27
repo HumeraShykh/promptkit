@@ -76,10 +76,12 @@ export function initJsonValidator(): void {
   });
   downloadBtn.addEventListener('click', () => {
     downloadText('promptkit.json', input.value, 'application/json');
+    flash(downloadBtn, 'Downloaded!');
   });
-  document.querySelector('#load-example')?.addEventListener('click', () => {
+  document.querySelector('#load-example')?.addEventListener('click', (event) => {
     input.value = "```json\n{\n  'ok': true,\n  \"items\": [1, 2, 3,],\n}\n```";
     render();
+    flash(event.currentTarget as HTMLButtonElement, 'Loaded!');
   });
   render();
 }

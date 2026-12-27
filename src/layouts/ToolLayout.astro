@@ -34,7 +34,10 @@ const jsonLd = {
     </section>
     <div class="workspace-bar reveal">
       <p>Nothing on this page is uploaded.</p>
-      <button class="btn secondary" id="load-example" type="button" data-magnetic>Load Example</button>
+      <div class="row">
+        <button class="btn secondary" id="load-example" type="button" data-magnetic>Load Example</button>
+        <button class="btn secondary" id="clear-tool" type="button" data-magnetic>Clear</button>
+      </div>
     </div>
     <div class="tool-stage reveal">
       <slot />

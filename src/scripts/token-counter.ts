@@ -1,4 +1,4 @@
-import { copyText, flash } from './clipboard';
+import { copyText, downloadText, flash } from './clipboard';
 import { countChars, countWords, estimateTokens, formatNumber, formatUsd } from './tokens';
 
 type Model = {
@@ -34,7 +34,8 @@ export function initTokenCounter(): void {
   const outEl = document.querySelector('#stat-output');
   const tbody = document.querySelector('#cost-body');
   const copyBtn = document.querySelector<HTMLButtonElement>('#copy-summary');
-  if (!input || !slider || !sliderValue || !wordsEl || !charsEl || !tokensEl || !outEl || !tbody || !copyBtn) return;
+  const downloadBtn = document.querySelector<HTMLButtonElement>('#download-summary');
+  if (!input || !slider || !sliderValue || !wordsEl || !charsEl || !tokensEl || !outEl || !tbody || !copyBtn || !downloadBtn) return;
 
   const render = () => {
     const text = input.value;
@@ -91,11 +92,16 @@ export function initTokenCounter(): void {
     const ok = await copyText(summary());
     if (ok) flash(copyBtn, 'Copied!');
   });
-  document.querySelector('#load-example')?.addEventListener('click', () => {
+  downloadBtn.addEventListener('click', () => {
+    downloadText('promptkit-token-summary.txt', summary());
+    flash(downloadBtn, 'Downloaded!');
+  });
+  document.querySelector('#load-example')?.addEventListener('click', (event) => {
     input.value =
       'You are a careful editor. Summarize the notes below in five bullets. Keep every name, flag missing dates, and do not invent facts.';
     slider.value = '512';
     render();
+    flash(event.currentTarget as HTMLButtonElement, 'Loaded!');
   });
   render();
 }

@@ -32,7 +32,10 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
     <section class="panel">
       <div class="pane-head">
         <h2>Side-by-side API cost</h2>
-        <button class="btn" id="copy-summary" type="button">Copy summary</button>
+        <div class="row">
+          <button class="btn" id="copy-summary" type="button">Copy Output</button>
+          <button class="btn secondary" id="download-summary" type="button">Download</button>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
