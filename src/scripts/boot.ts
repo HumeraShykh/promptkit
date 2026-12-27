@@ -2,7 +2,7 @@ import { flash } from './clipboard';
 import { initCsvToJsonl } from './csv-to-jsonl';
 import { initJsonValidator } from './json-validator';
 import { initMcpConfig } from './mcp-config';
-import { mountCounters, mountMagnetic, mountMetricPulses, mountReveals, mountStatusBadge } from './motion';
+import { mountCounters, mountMagnetic, mountMetricPulses, mountReveals, mountScrollMotion, mountStatusBadge } from './motion';
 import { initPromptDiff } from './prompt-diff';
 import { initRagChunker } from './rag-chunker';
 import { initThemeToggle } from './theme';
@@ -27,6 +27,7 @@ export function boot(): void {
   mountMetricPulses();
   mountStatusBadge();
   mountTiltCards();
+  mountScrollMotion();
   document.body.classList.toggle('is-tool', location.pathname.startsWith('/tools/'));
 
   document.querySelector('#clear-tool')?.addEventListener('click', (event) => {

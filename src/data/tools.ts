@@ -4,6 +4,8 @@ export type Tool = {
   name: string;
   short: string;
   blurb: string;
+  color: string;
+  mapId: string;
 };
 
 export const TOOLS: Tool[] = [
@@ -13,6 +15,8 @@ export const TOOLS: Tool[] = [
     name: 'Token Counter',
     short: 'Tokens',
     blurb: 'Estimate tokens and compare input and output API cost across major models.',
+    color: '#4F46E5',
+    mapId: 'tokens',
   },
   {
     slug: 'rag-chunker',
@@ -20,6 +24,8 @@ export const TOOLS: Tool[] = [
     name: 'RAG Chunker',
     short: 'Chunker',
     blurb: 'Split text and markdown into overlapping chunks for retrieval pipelines.',
+    color: '#06B6D4',
+    mapId: 'rag',
   },
   {
     slug: 'json-validator',
@@ -27,6 +33,8 @@ export const TOOLS: Tool[] = [
     name: 'JSON Validator',
     short: 'JSON',
     blurb: 'Validate, repair common LLM JSON issues, pretty-print, and minify.',
+    color: '#10B981',
+    mapId: 'json',
   },
   {
     slug: 'csv-to-jsonl',
@@ -34,6 +42,8 @@ export const TOOLS: Tool[] = [
     name: 'CSV to JSONL',
     short: 'JSONL',
     blurb: 'Map CSV columns to chat roles and download fine-tuning JSONL.',
+    color: '#8B5CF6',
+    mapId: 'csv',
   },
   {
     slug: 'mcp-config',
@@ -41,6 +51,8 @@ export const TOOLS: Tool[] = [
     name: 'MCP Config',
     short: 'MCP',
     blurb: 'Generate Cursor, Claude Code, Codex, and Gemini CLI server configs.',
+    color: '#F59E0B',
+    mapId: 'mcp',
   },
   {
     slug: 'prompt-diff',
@@ -48,6 +60,8 @@ export const TOOLS: Tool[] = [
     name: 'Prompt Diff',
     short: 'Diff',
     blurb: 'Compare two prompts, measure token delta, and compress filler locally.',
+    color: '#F43F5E',
+    mapId: 'diff',
   },
 ];
 

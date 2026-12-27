@@ -13,7 +13,7 @@ export function mountMagnetic(root: ParentNode = document): void {
       const rect = el.getBoundingClientRect();
       const x = event.clientX - (rect.left + rect.width / 2);
       const y = event.clientY - (rect.top + rect.height / 2);
-      el.style.transform = `translate(${(x * 0.28).toFixed(2)}px, ${(y * 0.28).toFixed(2)}px)`;
+      el.style.transform = `translate(${(x * 0.28).toFixed(2)}px, ${(y * 0.28 - 2).toFixed(2)}px) scale(1.04)`;
     });
     el.addEventListener('pointerleave', () => {
       el.style.transform = '';
@@ -31,12 +31,10 @@ export function mountReveals(root: ParentNode = document): void {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-inview');
-        observer.unobserve(entry.target);
+        entry.target.classList.toggle('is-inview', entry.isIntersecting);
       });
     },
-    { threshold: 0.16, rootMargin: '0px 0px -8% 0px' },
+    { threshold: 0.18, rootMargin: '0px 0px -6% 0px' },
   );
   items.forEach((item, index) => {
     item.style.setProperty('--reveal-delay', `${Math.min(index % 6, 5) * 70}ms`);
@@ -120,4 +118,46 @@ export function mountCounters(root: ParentNode = document): void {
     { threshold: 0.4 },
   );
   counters.forEach((counter) => observer.observe(counter));
+}
+
+let scrollCleanup: (() => void) | null = null;
+
+export function mountScrollMotion(): void {
+  scrollCleanup?.();
+  scrollCleanup = null;
+
+  const progress = document.querySelector<HTMLElement>('#scroll-progress');
+  const stage = document.querySelector<HTMLElement>('.mind-stage');
+  const shapes = [...document.querySelectorAll<HTMLElement>('.orb, .shape')];
+  let frame = 0;
+
+  const update = () => {
+    frame = 0;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+    if (progress) progress.style.transform = `scaleX(${ratio})`;
+    if (reducedMotion()) return;
+    const y = window.scrollY;
+    if (stage) {
+      const zoom = 1 - Math.min(0.12, y / 1800);
+      const shift = Math.min(28, y * 0.04);
+      stage.style.transform = `translate3d(0, ${shift}px, 0) scale(${zoom})`;
+    }
+    shapes.forEach((shape, index) => {
+      const dir = index % 2 === 0 ? 1 : -1;
+      shape.style.setProperty('--parallax', `${(y * 0.08 * dir).toFixed(1)}px`);
+    });
+  };
+
+  const onScroll = () => {
+    if (frame) return;
+    frame = window.requestAnimationFrame(update);
+  };
+
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  scrollCleanup = () => {
+    window.removeEventListener('scroll', onScroll);
+    if (frame) window.cancelAnimationFrame(frame);
+  };
 }

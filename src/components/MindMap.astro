@@ -1,12 +1,14 @@
 ---
-const nodes = [
-  { id: 'tokens', href: '/tools/token-counter', label: 'Tokens', x: 50, y: 10 },
-  { id: 'rag', href: '/tools/rag-chunker', label: 'RAG Chunker', x: 86, y: 28 },
-  { id: 'json', href: '/tools/json-validator', label: 'JSON Fixer', x: 86, y: 72 },
-  { id: 'csv', href: '/tools/csv-to-jsonl', label: 'CSV → JSONL', x: 50, y: 90 },
-  { id: 'mcp', href: '/tools/mcp-config', label: 'MCP Config', x: 14, y: 72 },
-  { id: 'diff', href: '/tools/prompt-diff', label: 'Prompt Diff', x: 14, y: 28 },
-];
+import { TOOLS } from '../data/tools';
+
+const positions: Record<string, { x: number; y: number; label: string }> = {
+  tokens: { x: 50, y: 10, label: 'Tokens' },
+  rag: { x: 86, y: 28, label: 'RAG Chunker' },
+  json: { x: 86, y: 72, label: 'JSON Fixer' },
+  csv: { x: 50, y: 90, label: 'CSV → JSONL' },
+  mcp: { x: 14, y: 72, label: 'MCP Config' },
+  diff: { x: 14, y: 28, label: 'Prompt Diff' },
+};
 
 const paths: Record<string, string> = {
   tokens: 'M 320 210 C 320 150, 320 110, 320 72',
@@ -19,24 +21,24 @@ const paths: Record<string, string> = {
 ---
 <div class="mind-map" id="mind-map">
   <svg class="mind-links" viewBox="0 0 640 420" aria-hidden="true">
-    {nodes.map((node) => (
-      <path class="mind-link" data-link={node.id} d={paths[node.id]} />
+    {TOOLS.map((tool) => (
+      <path class="mind-link" data-link={tool.mapId} d={paths[tool.mapId]} style={`stroke:${tool.color}`} />
     ))}
-    {nodes.map((node) => (
-      <path class="mind-pulse" data-link={node.id} d={paths[node.id]} />
+    {TOOLS.map((tool) => (
+      <path class="mind-pulse" data-link={tool.mapId} d={paths[tool.mapId]} style={`stroke:${tool.color}`} />
     ))}
   </svg>
   <div class="mind-hub">
     <span>PromptKit</span>
   </div>
-  {nodes.map((node) => (
+  {TOOLS.map((tool) => (
     <a
       class="mind-node"
-      href={node.href}
-      data-tool={node.id}
-      style={`left:${node.x}%;top:${node.y}%`}
+      href={tool.href}
+      data-tool={tool.mapId}
+      style={`left:${positions[tool.mapId].x}%;top:${positions[tool.mapId].y}%;--tool:${tool.color}`}
     >
-      {node.label}
+      {positions[tool.mapId].label}
     </a>
   ))}
 </div>

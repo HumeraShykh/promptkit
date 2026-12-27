@@ -27,6 +27,9 @@ const jsonLd = {
       <span class="orb orb-a"></span>
       <span class="orb orb-b"></span>
       <span class="orb orb-c"></span>
+      <span class="orb orb-d"></span>
+      <span class="shape shape-cube"></span>
+      <span class="shape shape-ring"></span>
     </div>
     <section class="hero hero-stack">
       <div class="hero-copy">
@@ -89,7 +92,7 @@ const jsonLd = {
       </div>
       <div class="tool-grid">
         {TOOLS.map((tool) => (
-          <a class="tilt-card reveal door-card" href={tool.href}>
+          <a class="tilt-card reveal door-card" href={tool.href} style={`--tool:${tool.color}`}>
             <ToolIcon slug={tool.slug} />
             <h3>{tool.name}</h3>
             <p>{tool.blurb}</p>
