@@ -16,7 +16,7 @@ const canonical = new URL(path === '/' ? '/' : path, SITE.url).href;
 const fullTitle = title.includes('PromptKit') ? title : `${title} · PromptKit`;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -24,7 +24,7 @@ const fullTitle = title.includes('PromptKit') ? title : `${title} · PromptKit`;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0b0c0f" />
+    <meta name="theme-color" content="#fafaf9" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
@@ -33,6 +33,18 @@ const fullTitle = title.includes('PromptKit') ? title : `${title} · PromptKit`;
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('promptkit-theme');
+          var theme = stored === 'dark' || stored === 'light' ? stored : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
@@ -43,5 +55,9 @@ const fullTitle = title.includes('PromptKit') ? title : `${title} · PromptKit`;
       <slot />
     </main>
     <Footer />
+    <script>
+      import { initThemeToggle } from '../scripts/theme';
+      initThemeToggle();
+    </script>
   </body>
 </html>

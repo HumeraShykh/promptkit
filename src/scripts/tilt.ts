@@ -6,8 +6,8 @@ export function mountTiltCards(root: ParentNode = document): void {
       const rect = card.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width;
       const y = (event.clientY - rect.top) / rect.height;
-      const ry = (x - 0.5) * 14;
-      const rx = (0.5 - y) * 12;
+      const ry = (x - 0.5) * 16;
+      const rx = (0.5 - y) * 14;
       card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
       card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
       card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
