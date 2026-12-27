@@ -28,15 +28,17 @@ const jsonLd = {
 <BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
   <div class="wrap">
     <section class="tool-hero">
-      <p class="kicker">Runs locally in this browser</p>
-      <h1>{heading}</h1>
-      <p class="lede">{lede}</p>
+      <p class="kicker reveal">Runs locally in this browser</p>
+      <h1 class="reveal">{heading}</h1>
+      <p class="lede reveal">{lede}</p>
     </section>
-    <div class="workspace-bar">
+    <div class="workspace-bar reveal">
       <p>Nothing on this page is uploaded.</p>
-      <button class="btn secondary" id="load-example" type="button">Load Example</button>
+      <button class="btn secondary" id="load-example" type="button" data-magnetic>Load Example</button>
     </div>
-    <slot />
+    <div class="reveal">
+      <slot />
+    </div>
     <ContinueWith current={slug} />
     <SponsorSlot label="Sponsor" />
   </div>

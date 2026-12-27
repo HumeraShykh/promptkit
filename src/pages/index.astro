@@ -24,40 +24,59 @@ const jsonLd = {
   <div class="wrap">
     <section class="hero">
       <div>
-        <p class="kicker">Six local tools for LLM work</p>
-        <h1>A quiet studio for prompt craft.</h1>
-        <p class="lede">
+        <p class="kicker reveal">Six local tools for LLM work</p>
+        <h1 class="reveal">A quiet studio for prompt craft.</h1>
+        <p class="lede reveal">
           Count tokens, chunk documents, repair JSON, convert fine-tuning data, generate MCP configs, and diff prompts.
           Every result stays on this device.
         </p>
-        <div class="hero-actions">
-          <a class="btn" href="/tools/token-counter">Open token counter</a>
-          <a class="btn secondary" href="#tools">Browse the six tools</a>
+        <div class="hero-actions reveal">
+          <a class="btn" href="/tools/token-counter" data-magnetic>Open token counter</a>
+          <a class="btn secondary" href="#tools" data-magnetic>Browse the six tools</a>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
+      <div class="hero-visual reveal" aria-hidden="true">
         <canvas id="hero-canvas"></canvas>
         <div class="hero-caption">Interactive node mesh</div>
       </div>
     </section>
 
+    <section class="metrics" aria-label="PromptKit metrics">
+      <article class="reveal">
+        <b data-count="6">0</b>
+        <span>Local AI tools</span>
+      </article>
+      <article class="reveal">
+        <b data-count="0" data-suffix="ms">0ms</b>
+        <span>Server latency</span>
+      </article>
+      <article class="reveal">
+        <b data-count="100" data-suffix="%">0%</b>
+        <span>Browser-private</span>
+      </article>
+      <article class="reveal">
+        <b data-count="60" data-suffix="fps">0fps</b>
+        <span>3D and motion</span>
+      </article>
+    </section>
+
     <section class="trust">
-      <article>
+      <article class="reveal">
         <h3>Local by default</h3>
         <p>Each tool runs in the browser. Prompts and files never leave this device.</p>
       </article>
-      <article>
+      <article class="reveal">
         <h3>Dedicated routes</h3>
         <p>Every tool has its own page, so you can bookmark the exact job you came for.</p>
       </article>
-      <article>
+      <article class="reveal">
         <h3>Continue with...</h3>
         <p>Finish one step and jump to the next tool without hunting through a menu.</p>
       </article>
     </section>
 
     <section class="section" id="tools">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div>
           <h2>The jobs people come for</h2>
           <p>Six confirmed tools. Every setting stays on the page.</p>
@@ -78,19 +97,3 @@ const jsonLd = {
     <SponsorSlot />
   </div>
 </BaseLayout>
-
-<script>
-  import { mountHero } from '../scripts/hero-3d';
-  import { mountTiltCards } from '../scripts/tilt';
-
-  const canvas = document.querySelector<HTMLCanvasElement>('#hero-canvas');
-  if (canvas) {
-    const start = () => mountHero(canvas);
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(start, { timeout: 600 });
-    } else {
-      window.requestAnimationFrame(start);
-    }
-  }
-  mountTiltCards();
-</script>

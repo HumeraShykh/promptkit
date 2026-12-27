@@ -2,6 +2,15 @@ export type Theme = 'light' | 'dark';
 
 const STORAGE_KEY = 'promptkit-theme';
 
+export function readStoredTheme(): Theme {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return stored === 'dark' || stored === 'light' ? stored : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
 export function getTheme(): Theme {
   const current = document.documentElement.getAttribute('data-theme');
   return current === 'dark' ? 'dark' : 'light';
@@ -21,8 +30,11 @@ export function applyTheme(theme: Theme): void {
 }
 
 export function initThemeToggle(): void {
-  applyTheme(getTheme());
-  document.querySelector('#theme-toggle')?.addEventListener('click', () => {
+  applyTheme(readStoredTheme());
+  const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+  if (!toggle || toggle.dataset.themeBound === '1') return;
+  toggle.dataset.themeBound = '1';
+  toggle.addEventListener('click', () => {
     const next: Theme = getTheme() === 'dark' ? 'light' : 'dark';
     try {
       localStorage.setItem(STORAGE_KEY, next);

@@ -32,11 +32,11 @@ function themePalette() {
       };
 }
 
-export function mountHero(canvas: HTMLCanvasElement): void {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+export function mountHero(canvas: HTMLCanvasElement): () => void {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
 
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) return () => {};
 
   const nodes: Node3[] = [];
   const size = 1;
@@ -84,6 +84,7 @@ export function mountHero(canvas: HTMLCanvasElement): void {
   let pointerY = 0;
   let targetX = 0;
   let targetY = 0;
+  let alive = true;
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
@@ -110,7 +111,7 @@ export function mountHero(canvas: HTMLCanvasElement): void {
   };
 
   const draw = (time: number) => {
-    if (!running) return;
+    if (!running || !alive) return;
     pointerX += (targetX - pointerX) * 0.08;
     pointerY += (targetY - pointerY) * 0.08;
 
@@ -184,7 +185,7 @@ export function mountHero(canvas: HTMLCanvasElement): void {
 
   const observer = new IntersectionObserver((entries) => {
     running = entries.some((entry) => entry.isIntersecting);
-    if (running) frame = window.requestAnimationFrame(draw);
+    if (running && alive) frame = window.requestAnimationFrame(draw);
     else window.cancelAnimationFrame(frame);
   });
 
@@ -194,4 +195,14 @@ export function mountHero(canvas: HTMLCanvasElement): void {
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerleave', onLeave);
   frame = window.requestAnimationFrame(draw);
+
+  return () => {
+    alive = false;
+    running = false;
+    window.cancelAnimationFrame(frame);
+    observer.disconnect();
+    window.removeEventListener('resize', resize);
+    canvas.removeEventListener('pointermove', onMove);
+    canvas.removeEventListener('pointerleave', onLeave);
+  };
 }
